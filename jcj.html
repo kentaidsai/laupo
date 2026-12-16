@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JCJ 清潔工作清單（開工任務～週四）</title>
+<meta name="claude:search" content="A tickable Traditional Chinese cleaning checklist for a massage clinic assistant, covering opening tasks, supplies, sinks, trash, washrooms, sheets, staff rooms and weekly tasks from Monday to Thursday. Tap a box to check it off; a progress bar shows completion. Looks like a clean to-do list with grouped cards.">
+<style>
+:root{--bg:#f6f7f5;--card:#fff;--ink:#1d2a24;--mute:#6b7871;--line:#e3e8e4;--acc:#2f7d5b;--warn:#b4531a;--warnbg:#fdf1e7}
+@media (prefers-color-scheme:dark){:root{--bg:#141a17;--card:#1d2621;--ink:#e8efea;--mute:#93a39a;--line:#2c3832;--acc:#5dc59a;--warn:#f0a066;--warnbg:#33261a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.wrap{max-width:1180px;margin:0 auto}
+header{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));padding-top:max(14px,env(safe-area-inset-top))}
+main{padding-left:max(16px,env(safe-area-inset-left))!important;padding-right:max(16px,env(safe-area-inset-right))!important;padding-bottom:max(60px,env(safe-area-inset-bottom))!important}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;align-items:start}
+#list .sec{margin:0;min-width:0}
+@media (max-width:480px){h1{font-size:17px}.sub{font-size:12px}}
+@media (min-width:900px){h1{font-size:22px}body{font-size:17px}}
+h1{font-size:19px;margin:0 0 2px}
+.sub{color:var(--mute);font-size:13px;margin:0 0 8px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:13px;color:var(--mute)}
+button.reset{background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:3px 10px;font-size:12px;cursor:pointer}
+main{padding:14px 16px 60px}
+</style>
+<header><div class="wrap">
+<h1>JCJ 清潔工作清單</h1>
+<p class="sub">開工任務 ～ 週四（週一至週四每週任務）</p>
+<div class="bar"><i id="fill"></i></div>
+<div class="row"><span id="count">0 / 0 已完成</span><button class="reset" id="reset">全部重設</button></div>
+</div></header>
+<main><div class="wrap" id="list"></div></main>
+<style>
+.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 14px;overflow:hidden}
+.sec h2{margin:0;padding:12px 14px;font-size:16px;display:flex;justify-content:space-between;gap:8px;align-items:baseline;border-bottom:1px solid var(--line)}
+.sec h2 small{font-weight:400;color:var(--mute);font-size:12px;white-space:nowrap}
+.tag{display:inline-block;font-size:11px;background:var(--acc);color:#fff;border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:1px}
+.week .tag{background:#5a6fb0}
+label{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;cursor:pointer;border-top:1px solid var(--line)}
+.sec h2+label,.sec h2+.note+label{border-top:0}
+label.sub{padding-left:40px}
+input[type=checkbox]{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--acc)}
+label.done span{color:var(--mute);text-decoration:line-through}
+.note{margin:0;padding:10px 14px;background:var(--warnbg);color:var(--warn);font-size:14px}
+@media (max-width:480px){label{padding:12px}label.sub{padding-left:32px}.sec h2{font-size:15px}.sec h2 small{font-size:11px}}
+@media (min-width:900px){label{padding:11px 16px}label.sub{padding-left:44px}}
+</style>
+<script>
+var D=[
+{t:"開工任務",tag:"每日",items:[
+"開始上班前，先透過 Jane 系統打卡上班",
+"個人用餐休息時請先打卡下班，回來繼續工作前再打卡上班",
+"清潔門墊與前門入口：吹走落葉、清除積雪、撿拾垃圾，並檢查是否有小石子或鹽粒堆積而導致門無法關緊",
+"先洗衣物：選「床單」(Bedding) 程序。洗衣精：第 4 級；漂白水：第 1 級。烘乾機門保持關閉以減少噪音",
+"每次烘乾前清理棉絮濾網；視需要檢查並清理管道棉絮收集器，確認沒有堵塞或漏氣"]},
+{t:"植物、魚、掃拖機器人",tag:"每日",warn:"機器人本體務必保持乾燥！不可沖洗，也不可讓水進入機器。",items:[
+"只澆標有「X」的植物（每天檢查）。土壤仍濕就不要澆。擦拭葉片灰塵、清除落葉，並清潔植物周圍的水漬",
+"餵魚：只餵魚能在 2 分鐘內吃完的份量",
+"掃拖機器人：補滿清水箱，並用刷子徹底刷洗清水箱與污水箱以防異味",
+"檢查集塵袋：通常每月更換一次。視需要更換，或向管理層回報問題",
+"清潔拖地濾網、清除輪子上的毛髮、清潔充電基座"]},
+{t:"補給（兩層樓）",tag:"每日",items:[
+"用刷子刷洗水瓶，加水至 3/4 滿",
+"用洗碗精清洗所有杯子，去除油脂殘留",
+"零食、瓶裝水（補到抽屜 2/3 滿）",
+"前台面紙（少於 50% 就補）",
+"名片（少於 50% 就補）、禮品卡（少於 3 張就補）"]},
+{t:"6 個洗手槽",tag:"每日",hint:"刷洗（含排水口）、洗手液少於 30% 就補、整理",items:[
+"大廳","洗手區（毛巾濕了就換黃色毛巾）","洗衣區","一樓及二樓洗手間","員工休息室"].map(function(x){return x}),extra:["（共 6 個，請逐一確認）"]},
+{t:"6 個垃圾桶",tag:"每日",hint:"超過 50% 就換袋",items:[
+"大廳","洗手區","洗衣區","一樓及二樓洗手間","員工休息室"]},
+{t:"洗手間（樓上｜樓下）",tag:"每日",items:[
+"拖地、清潔馬桶",
+"清潔鏡子、洗手槽，確認洗手液量足夠且已開啟",
+"補充擦手紙、面紙、衛生棉（5 片）",
+"垃圾桶"]},
+{t:"床單區（樓上｜樓下）",tag:"每日",items:[
+"樓上：整齊堆放；合併（超過 70% 就綁好）",
+"樓下：用過的超過 50% 就搬上樓，與樓上其他袋子合併（檢查裡面是否遺留毛巾）",
+"樓下：籃子裡放四袋乾淨床單（共 40 張）和兩個空的藍色洗衣袋（下面若是退回的床單，就留在原處）"]},
+{t:"員工休息室（樓上｜樓下）",tag:"每日",items:[
+"兩間員工室：吸地、擦桌子",
+"樓下：垃圾袋超過 50% 就更換｜清潔員工室洗手槽"]},
+{t:"一般清潔",tag:"每日",items:[
+"地板、地毯、鞋盤",
+"兩層樓所有表面與裝飾品用手檢查，需要就除塵",
+"椅子與坐墊",
+"清洗杯子",
+"垃圾桶與洗手槽",
+"吸樓梯"]},
+{t:"週一（魚缸）",tag:"週一",week:1,items:[
+"清除魚便。加入過濾水，清潔魚缸外側及內側上緣的水痕",
+"更換魚缸濾材（確認有冒泡，且之後水流正常）"]},
+{t:"週一 治療室",tag:"週一",week:1,items:[
+"除塵並擦拭所有表面與角落，包括層架、櫃子、推車、椅子、凳子、TDP 燈",
+"除塵並擦拭牆壁、踢腳板、門與門把",
+"吸地毯及床下的箱子",
+"清洗空氣濾網",
+"檢查兩側坐墊（髒了就清潔並更換）",
+"房間 1","房間 2","房間 3","房間 4","房間 5"],subFrom:5,warn:"若該房間在你的班次沒有清潔，請透過微信或簡訊通知診所。"},
+{t:"週二（植物每週一次｜清理棉絮收集器）",tag:"週二",week:1,items:[
+"澆需要每週澆水的植物。先檢查土壤，乾了才澆，不要澆太多",
+"清理棉絮收集器（更換新膠帶）"]},
+{t:"週三（魚缸濾材｜兩層走廊清潔）",tag:"週三",week:1,items:[
+"更換魚缸濾材",
+"所有表面（先除塵，有指紋再擦拭）",
+"裝飾品：仔細檢查灰塵，輕輕吹掉或用軟撢子；小心不要損壞裝飾品",
+"所有把手、門（先除塵，有指紋再擦拭）",
+"踢腳板（先除塵，有指紋再擦拭）",
+"牆壁（先除塵，有指紋再擦拭）"]},
+{t:"週四（床單）",tag:"週四",week:1,items:[
+"收集兩層樓退回的床單，清點並記錄到微信",
+"多餘的床單放到治療室和地下室",
+"替換舊床單（標示超過兩週者）（開個洞讓空氣流通）",
+"檢查床單是否足夠週五早上使用"]}
+];
+var KEY="jcj-checklist-v1",S={};
+try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){S={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var list=document.getElementById("list"),total=0;
+D.forEach(function(s,si){
+  var sec=document.createElement("section");sec.className="sec"+(s.week?" week":"");
+  var n=s.items.length;total+=n;
+  var h=document.createElement("h2");
+  h.innerHTML='<span><span class="tag">'+s.tag+'</span>'+s.t+'</span><small data-sec="'+si+'"></small>';
+  sec.appendChild(h);
+  if(s.hint){var p=document.createElement("p");p.className="note";p.style.cssText="background:none;color:var(--mute);padding:8px 14px 0";p.textContent=s.hint;sec.appendChild(p)}
+  if(s.warn){var w=document.createElement("p");w.className="note";w.textContent="⚠ "+s.warn;sec.appendChild(w)}
+  s.items.forEach(function(txt,ii){
+    var id=si+"-"+ii,l=document.createElement("label");
+    if(s.subFrom!==undefined&&ii>=s.subFrom)l.className="sub";
+    var c=document.createElement("input");c.type="checkbox";c.checked=!!S[id];
+    var sp=document.createElement("span");sp.textContent=txt;
+    if(c.checked)l.classList.add("done");
+    c.addEventListener("change",function(){
+      if(c.checked){S[id]=1;l.classList.add("done")}else{delete S[id];l.classList.remove("done")}
+      save();upd()});
+    l.appendChild(c);l.appendChild(sp);sec.appendChild(l);
+  });
+  list.appendChild(sec);
+});
+function upd(){
+  var done=0;
+  D.forEach(function(s,si){
+    var d=0;s.items.forEach(function(_,ii){if(S[si+"-"+ii])d++});done+=d;
+    document.querySelector('[data-sec="'+si+'"]').textContent=d+" / "+s.items.length;
+  });
+  document.getElementById("count").textContent=done+" / "+total+" 已完成";
+  document.getElementById("fill").style.width=(total?done/total*100:0)+"%";
+}
+document.getElementById("reset").addEventListener("click",function(){
+  if(!this.dataset.sure){this.dataset.sure=1;this.textContent="再按一次確認重設";var b=this;setTimeout(function(){delete b.dataset.sure;b.textContent="全部重設"},3000);return}
+  S={};save();document.querySelectorAll("#list input").forEach(function(c){c.checked=false;c.parentNode.classList.remove("done")});
+  this.dataset.sure="";this.textContent="全部重設";upd();
+});
+upd();
+</script>
+</body>
+</html>
