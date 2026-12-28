@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>JCJ 清潔工作清單（開工任務～週四）</title>
-<meta name="claude:search" content="A tickable Traditional Chinese cleaning checklist for a massage clinic assistant, covering opening tasks, supplies, sinks, trash, washrooms, sheets, staff rooms and weekly tasks from Monday to Thursday. Tap a box to check it off; a progress bar shows completion. Looks like a clean to-do list with grouped cards.">
+<title>JCJ 清潔工作清單（開工任務～週日）</title>
+<meta name="claude:search" content="A tickable Traditional Chinese cleaning checklist for a massage clinic assistant, covering opening tasks, supplies, sinks, trash, washrooms, sheets, staff rooms and weekly tasks from Monday to Sunday. Tap a box to check it off; a progress bar shows completion. Looks like a clean to-do list with grouped cards.">
 <style>
 :root{--bg:#f6f7f5;--card:#fff;--ink:#1d2a24;--mute:#6b7871;--line:#e3e8e4;--acc:#2f7d5b;--warn:#b4531a;--warnbg:#fdf1e7}
 @media (prefers-color-scheme:dark){:root{--bg:#141a17;--card:#1d2621;--ink:#e8efea;--mute:#93a39a;--line:#2c3832;--acc:#5dc59a;--warn:#f0a066;--warnbg:#33261a}}
@@ -33,7 +33,7 @@ main{padding:14px 16px 60px}
 </style>
 <header><div class="wrap">
 <h1>JCJ 清潔工作清單</h1>
-<p class="sub">開工任務 ～ 週四（週一至週四每週任務）</p>
+<p class="sub">開工任務 ～ 週日（含每週任務）</p>
 <div class="bar"><i id="fill"></i></div>
 <div class="row"><span id="count">0 / 0 已完成</span><button class="reset" id="reset">全部重設</button></div>
 </div></header>
@@ -120,7 +120,26 @@ var D=[
 "收集兩層樓退回的床單，清點並記錄到微信",
 "多餘的床單放到治療室和地下室",
 "替換舊床單（標示超過兩週者）（開個洞讓空氣流通）",
-"檢查床單是否足夠週五早上使用"]}
+"檢查床單是否足夠週五早上使用"]},
+{t:"週五（魚缸）",tag:"週五",week:1,items:[
+"清除魚便。加水，並加入過濾水，清潔魚缸外側及內側上緣的水痕",
+"更換魚缸濾材（確認有冒泡，且之後水流正常）"]},
+{t:"週五 治療室",tag:"週五",week:1,items:[
+"除塵並擦拭所有表面與角落，包括層架、櫃子、推車、椅子、凳子、TDP 燈",
+"除塵並擦拭牆壁、踢腳板、門與門把",
+"吸地毯及床下的箱子",
+"清洗空氣濾網",
+"檢查兩側坐墊（髒了就清潔並更換）",
+"房間 1","房間 2","房間 3","房間 4","房間 5"],subFrom:5,warn:"若該房間在你的班次沒有清潔，請透過微信或簡訊通知診所。"},
+{t:"週六（垃圾）",tag:"週六",week:1,items:[
+"所有垃圾裝入一個黑色袋子，所有回收物裝入一個藍色袋子，紙板放到後院的垃圾箱「1063」"]},
+{t:"週日（兩間洗手間洗手液充電｜所有表面與裝飾品｜牆壁與踢腳板）",tag:"週日",week:1,items:[
+"兩間洗手間的洗手液機充電（確認正在充電，充電後確認已開啟）",
+"所有表面（先除塵，有指紋再擦拭）",
+"裝飾品：仔細檢查灰塵，輕輕吹掉或用軟撢子；小心不要損壞裝飾品",
+"所有把手、門（先除塵，有指紋再擦拭）",
+"踢腳板（先除塵，有指紋再擦拭）",
+"牆壁（先除塵，有指紋再擦拭）"]}
 ];
 var KEY="jcj-checklist-v1",S={};
 try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){S={}}
